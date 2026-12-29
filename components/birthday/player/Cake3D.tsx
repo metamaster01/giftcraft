@@ -149,13 +149,19 @@ function CakeModel({ age, lit, out, onReady }: { age: number; lit: boolean; out:
   // measure and tidy the model once
   const model = useMemo(() => {
     const scene = gltf.scene.clone(true);
-    // hide any flames baked into the model, we draw our own
+    scene.updateMatrixWorld(true);
+    const nameFlame = new RegExp(CAKE3D.flameNames, "i");
+    const nameCandle = new RegExp(CAKE3D.candleNames, "i");
+
+    // 1. flames baked into the model: hide them, we draw our own
     scene.traverse((o) => {
-      if (/flame|fire/i.test(o.name)) o.visible = false;
+      if (nameFlame.test(o.name)) o.visible = false;
     });
+
+    // 2. candles found by name
     const candles: THREE.Object3D[] = [];
     scene.traverse((o) => {
-      if (!/candle|wick/i.test(o.name) || /flame|fire/i.test(o.name)) return;
+      if (!nameCandle.test(o.name) || nameFlame.test(o.name)) return;
       let p = o.parent;
       while (p) {
         if (candles.includes(p)) return; // a child of a candle we already have
@@ -163,6 +169,46 @@ function CakeModel({ age, lit, out, onReady }: { age: number; lit: boolean; out:
       }
       candles.push(o);
     });
+
+    // 3. no luck with names: look at the shapes instead. Candles are thin, tall
+    //    meshes standing in the upper half of the model; a flame is a tiny mesh
+    //    sitting right on top of one.
+    const whole = new THREE.Box3().setFromObject(scene);
+    const W = whole.getSize(new THREE.Vector3());
+    const widest = Math.max(W.x, W.z, 1e-4);
+    const rows: string[] = [];
+    if (!candles.length && CAKE3D.findCandlesByShape) {
+      const meshes: { o: THREE.Object3D; b: THREE.Box3; s: THREE.Vector3 }[] = [];
+      scene.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || !o.visible) return;
+        const b = new THREE.Box3().setFromObject(o);
+        const s = b.getSize(new THREE.Vector3());
+        meshes.push({ o, b, s });
+        rows.push(`${o.name || "(no name)"}  ${s.x.toFixed(2)} x ${s.y.toFixed(2)} x ${s.z.toFixed(2)}`);
+      });
+      const thin = meshes.filter(({ b, s }) => {
+        const girth = Math.max(s.x, s.z);
+        return girth < 0.08 * widest && s.y > 1.4 * girth && s.y < 0.5 * W.y && b.min.y > whole.min.y + 0.3 * W.y;
+      });
+      if (thin.length >= 2) {
+        candles.push(...thin.map((t) => t.o));
+        // tiny meshes on top of a candle are its flame
+        for (const m of meshes) {
+          if (candles.includes(m.o)) continue;
+          const tiny = Math.max(m.s.x, m.s.y, m.s.z) < 0.06 * widest;
+          if (!tiny) continue;
+          const c = m.b.getCenter(new THREE.Vector3());
+          const onTop = thin.some(
+            (t) =>
+              Math.abs(c.x - (t.b.min.x + t.b.max.x) / 2) < 0.04 * widest &&
+              Math.abs(c.z - (t.b.min.z + t.b.max.z) / 2) < 0.04 * widest &&
+              m.b.min.y > t.b.max.y - 0.35 * t.s.y,
+          );
+          if (onTop) m.o.visible = false;
+        }
+      }
+    }
+    if (rows.length) console.info("[cake3d] meshes in the model (name, size):\n" + rows.slice(0, 60).join("\n"));
     const box = new THREE.Box3().setFromObject(scene);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());

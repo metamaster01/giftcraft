@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BRAND, FOOTER_LINKS } from "@/lib/site";
 import { LogoMark } from "./art";
 
@@ -20,13 +21,13 @@ export async function Footer() {
 
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
-          <a href="#top" className="flex items-center gap-3 font-display text-3xl font-extrabold">
+          <Link href="/" className="flex items-center gap-3 font-display text-3xl font-extrabold">
             {/* the logo's dark outline needs a light tile to sit on */}
             <span className="grid size-12 place-items-center rounded-2xl bg-cream">
               <LogoMark className="size-9" />
             </span>
             {BRAND.name}
-          </a>
+          </Link>
           <p className="mt-3 max-w-xs text-cream/75">{BRAND.tagline}.</p>
         </div>
 
@@ -34,13 +35,22 @@ export async function Footer() {
           <nav key={col.title} aria-label={col.title}>
             <h3 className="font-display text-xl font-bold text-sun">{col.title}</h3>
             <ul className="mt-3 space-y-2">
-              {col.links.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="text-cream/80 underline-offset-4 transition hover:text-white hover:underline">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
+              {col.links.map((l) => {
+                const isExternal = l.href.startsWith("mailto:") || l.href.startsWith("http");
+                return (
+                  <li key={l.label}>
+                    {isExternal ? (
+                      <a href={l.href} className="text-cream/80 underline-offset-4 transition hover:text-white hover:underline">
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link href={l.href} className="text-cream/80 underline-offset-4 transition hover:text-white hover:underline">
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         ))}

@@ -101,6 +101,18 @@ export const MASCOT = {
 
 export type Pose = keyof typeof MASCOT;
 
+
+
+
+export const MASCOT_VIDEO = {
+  wave: "/mascot/mascot-1.webm",
+  jump: "/mascot/mascot-2.webm",
+  cake: "/mascot/mascot-3.webm",
+  cheer: "/mascot/mascot-4.webm",
+  letter: "/mascot/mascot-5.webm",
+  sleepy: "/mascot/mascot-6.webm",
+} as const;
+
 /** Which pose is shown where. Swap a pose here if a scene looks wrong. */
 export const SCENE_POSE = {
   welcome: "jump",
@@ -147,9 +159,29 @@ export type SfxKey = keyof typeof SFX;
  */
 export const CAKE_STYLE: "2d" | "3d" = "3d";
 
+// /** 3D cake settings. Tweak these if the model looks too big, small or turned the wrong way. */
+// export const CAKE3D = {
+//   model: "/cake-2.glb",
+//   /** extra scale on top of the automatic fit (1 = fit the frame) */
+//   scale: 1,
+//   /** turn the model (degrees) if its front faces the wrong way */
+//   rotateY: 0,
+//   /** move the model up/down (in model units after fitting) */
+//   lift: 0,
+//   /** how many stick candles to add on top if the model has none of its own */
+//   maxCandles: 8,
+// } as const;
+
+
+
 /** 3D cake settings. Tweak these if the model looks too big, small or turned the wrong way. */
 export const CAKE3D = {
-  model: "/cake.glb",
+  model: "/cake-2.glb",
+  /** node names (a regex) that mean "this is a candle" / "this is a baked-in flame" */
+  candleNames: "candle|wick",
+  flameNames: "flame|fire",
+  /** if no node is named like a candle, find candles by shape (thin and tall, up on the cake) */
+  findCandlesByShape: true,
   /** extra scale on top of the automatic fit (1 = fit the frame) */
   scale: 1,
   /** turn the model (degrees) if its front faces the wrong way */
@@ -159,6 +191,9 @@ export const CAKE3D = {
   /** how many stick candles to add on top if the model has none of its own */
   maxCandles: 8,
 } as const;
+
+
+
 
 /**
  * Texture images for the 3D scene (the table the cake sits on and the wall

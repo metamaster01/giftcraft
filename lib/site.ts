@@ -11,11 +11,27 @@ export const BRAND = {
     "Build a tiny interactive gift in minutes: light a candle, solve a puzzle, chase a cheeky No button. Add your photos, words and music, and share it as one link. From ₹150.",
 };
 
+/**
+ * Contact & business details used on Terms, Privacy, Refunds and the footer.
+ * Replace these placeholders with your real details before launching.
+ */
+export const LEGAL = {
+  legalName: BRAND.name,
+  email: "support@giftcraft.in",
+  phone: "+91 XXXXX XXXXX",
+  /** Digits only with country code (e.g. "919876543210"). Leave empty to hide the WhatsApp link. */
+  whatsapp: "",
+  address: "India",
+  grievanceOfficer: `Grievance Officer, ${BRAND.name}`,
+  lastUpdated: "December 30, 2026",
+  linkDays: 90,
+};
+
 export const NAV = [
-  { label: "How it works", href: "#how" },
-  { label: "Occasions", href: "#occasions" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "How it works", href: "/#how" },
+  { label: "Occasions", href: "/#occasions" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export const STEPS = [
@@ -206,24 +222,24 @@ export const FOOTER_LINKS = [
   {
     title: "Product",
     links: [
-      { label: "How it works", href: "#how" },
-      { label: "Occasions", href: "#occasions" },
-      { label: "Pricing", href: "#pricing" },
+      { label: "How it works", href: "/#how" },
+      { label: "Occasions", href: "/#occasions" },
+      { label: "Pricing", href: "/#pricing" },
     ],
   },
   {
     title: "Help",
     links: [
-      { label: "FAQ", href: "#faq" },
-      { label: "Contact", href: "#" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Contact", href: `mailto:${LEGAL.email}` },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Terms", href: "#" },
-      { label: "Privacy", href: "#" },
-      { label: "Refunds", href: "#" },
+      { label: "Terms", href: "/terms" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Refunds", href: "/refunds" },
     ],
   },
 ];
