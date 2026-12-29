@@ -1,0 +1,175 @@
+/* @import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+} */
+ 
+
+
+
+
+@import "tailwindcss";
+
+/*
+  Design tokens. Change a colour here and the whole site (including every
+  illustration, which reads these CSS variables) updates.
+  `static` makes Tailwind always emit the variables so SVGs can use them.
+*/
+@theme static {
+  --color-cream: #fff7e8;
+  --color-cream-deep: #ffecc8;
+  --color-ink: #2b1055;
+  --color-ink-soft: #5b4a80;
+  --color-pink: #ff4d8d;
+  --color-pink-soft: #ffd6e6;
+  --color-sun: #ffc93c;
+  --color-sun-soft: #fff0b8;
+  --color-mint: #06d6a0;
+  --color-mint-soft: #c9f7e8;
+  --color-sky: #4cc9f0;
+  --color-sky-soft: #d4f1fb;
+  --color-grape: #7b4dff;
+  --color-grape-soft: #e3d9ff;
+  --color-tangerine: #ff8a3d;
+
+  --font-display: "Baloo 2 Variable", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+
+  --shadow-pop-sm: 3px 3px 0 var(--color-ink);
+  --shadow-pop: 5px 5px 0 var(--color-ink);
+  --shadow-pop-lg: 8px 8px 0 var(--color-ink);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-wiggle: wiggle 2.8s ease-in-out infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-flicker: flicker 0.22s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-nudge: nudge 1.6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes flicker {
+    from { transform: scale(1, 1) rotate(-3deg); }
+    to { transform: scale(0.92, 1.1) rotate(3deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.7; }
+    50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-5px, 5px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 4px solid var(--color-grape);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+}
+
+@layer components {
+  /* Chunky sticker button */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-[3px] border-ink px-6 py-2.5 font-display text-lg font-bold leading-none shadow-pop transition duration-150 select-none;
+    @apply hover:-translate-y-0.5 hover:shadow-pop-lg active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+  .btn-sm { @apply min-h-10 px-5 py-2 text-base shadow-pop-sm; }
+  .btn-pink { @apply bg-pink text-white; }
+  .btn-sun { @apply bg-sun text-ink; }
+  .btn-white { @apply bg-white text-ink; }
+
+  /* Chunky card */
+  .card-pop {
+    @apply rounded-[2rem] border-[3px] border-ink bg-white shadow-pop;
+  }
+
+  /* Highlighter-pen word */
+  .marker {
+    background-image: linear-gradient(transparent 46%, var(--color-sun) 46% 84%, transparent 84%);
+    padding: 0 0.12em;
+    margin: 0 -0.05em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Dotted paper background */
+  .dots {
+    background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 14%, transparent) 1.6px, transparent 1.7px);
+    background-size: 26px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
